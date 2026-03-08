@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #000;
+            overflow: hidden;
+        }
+        canvas {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        h1 {
+            color: #ff0066;
+            font-family: Arial, sans-serif;
+            font-size: 2.5em;
+            margin-top: 30px;
+            animation: fadeIn 3s ease-in, glow 2s ease-in-out infinite alternate;
+            text-align: center;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #ff0066, 0 0 20px #ff0066; }
+            100% { text-shadow: 0 0 20px #ff0066, 0 0 40px #ff0066, 0 0 60px #ff0066; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <h1>I Love You My Kitty Cat</h1>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 400;
+        canvas.height = 400;
+
+        let t = 0;
+        ctx.strokeStyle = '#ff0066';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+
+        function draw() {
+            if (t < Math.PI * 2) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                if (t === 0) ctx.moveTo(200 + x * 10, 200 + y * 10);
+                else ctx.lineTo(200 + x * 10, 200 + y * 10);
+                ctx.stroke();
+                t += 0.05;
+                requestAnimationFrame(draw);
+            } else {
+                ctx.closePath();
+                ctx.fillStyle = '#ff0066';
+                ctx.fill();
+            }
+        }
+        draw();
+    </script>
+</body>
+</html>
